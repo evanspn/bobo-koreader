@@ -1,5 +1,7 @@
 # bobo
 
+Based on [rakuyomi](https://github.com/hanatsumi/rakuyomi) by hanatsumi, licensed AGPL-3.0.
+
 **bobo** is a manga reader plugin for [KOReader](https://github.com/koreader/koreader). It adds a full manga library browser, source management, and seamless chapter reading — all inside KOReader's native UI.
 
 ## Features
