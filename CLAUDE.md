@@ -38,3 +38,10 @@ Use conventional commits (`feat:`, `fix:`) — semantic-release derives the vers
 - **Read [`docs/src/contributing/koreader-ui-guide.md`](docs/src/contributing/koreader-ui-guide.md) before touching any file under `frontend/bobo.koplugin/`** — it documents the KOReader widget patterns and busted-stubbing gotchas (lazy `dimen`, scrollbar widths, `_G.G_reader_settings`, colon-vs-dot stubs, Trapper coroutine errors) that this plugin has hit repeatedly.
 - **Every distinct piece of work goes in its own PR.** Never pile a follow-up commit onto a branch whose PR has already merged or closed — CI won't run on it. If the assigned branch's PR is already merged, push the new work to a fresh branch and open a new PR so the test workflows execute against it.
 - **A PR isn't done until its checks pass.** After opening or updating a PR, watch the CI checks (subscribe to PR activity and/or poll on a timer) until every check is green. If a check fails — even for reasons unrelated to the change, like toolchain drift — diagnose it, push the fix, and keep watching. Never end the task while checks are pending or red.
+
+## Reviews and merges
+
+- `/code-review` reads `REVIEW.md` from the default branch. Update it in the PR that changes a rule or fixes a bug it should have caught.
+- Merge once CI is green and `/code-review` finds nothing important. Security dependency updates take the same path.
+- After a merge, check that the CI and Release workflows pass on `main`, and that a `feat:` or `fix:` published its GitHub release. If one fails because of the change, revert first, then fix, and check again until both pass.
+- On the last commit to `main` (Dec 11, 2026) CI and Release failed: the `epub-builder` git dependency could not be fetched, and the Lua job could not install its packages. The Rust job runs on every PR, so no PR can go green and nothing can be released until that dependency is replaced. A docs-only change may merge without it, with `[skip ci]` in the message.
